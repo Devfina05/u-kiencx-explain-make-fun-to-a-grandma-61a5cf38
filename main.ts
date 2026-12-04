@@ -145,6 +145,16 @@ function pickBest(): { text: string; score: number; note: string } {
 }
 
 function main(): void {
+  // Show the whole table, so the pick is auditable: every draft, its
+  // score and its length, best first by score, then by draft order.
+  const scored = CANDIDATES.map((candidate) => ({
+    ...candidate,
+    score: scoreCandidate(candidate.text),
+  })).sort((a, b) => b.score - a.score);
+  for (const entry of scored) {
+    console.log(`  ${entry.score} pts, ${entry.text.length} chars — ${entry.note}`);
+  }
+
   const best = pickBest();
 
   // The gate: UTF-8 text of 1 to 280 characters, not only white space.
